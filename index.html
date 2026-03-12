@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary Sayang!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        body { font-family: 'Poppins', sans-serif; background: #fff5f5; }
+        .cursive { font-family: 'Dancing+Script', cursive; }
+        .heart { color: #e53e3e; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <section class="min-h-screen flex flex-col items-center justify-center text-center p-6 bg-white shadow-inner">
+        <div class="animate__animated animate__heartBeat animate__infinite infinite">
+            <span class="text-6xl">❤️</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl cursive text-red-600 mt-4 animate__animated animate__fadeInDown">
+            Happy Anniversary, Sayang!
+        </h1>
+        <p class="mt-4 text-gray-600 animate__animated animate__fadeInUp animate__delay-1s">
+            Terima kasih sebab sentiasa ada di sisi. Let's celebrate our journey.
+        </p>
+        <button onclick="startCelebration()" class="mt-8 px-8 py-3 bg-red-500 text-white rounded-full font-semibold hover:bg-red-600 transition-all shadow-lg animate__animated animate__pulse animate__infinite">
+            Klik Sini Surprise!
+        </button>
+    </section>
+
+    <section class="py-20 px-6 max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Kenangan Kita</h2>
+        <div class="space-y-8">
+            <div class="flex flex-col md:flex-row items-center bg-white p-6 rounded-2xl shadow-sm border-l-4 border-red-400">
+                <div class="md:w-1/4 font-bold text-red-500">Day 1</div>
+                <div class="md:w-3/4 text-gray-700">Masa ni pertama kali kita borak. Aku dah tahu kau la orangnya.</div>
+            </div>
+            <div class="flex flex-col md:flex-row items-center bg-white p-6 rounded-2xl shadow-sm border-l-4 border-red-400">
+                <div class="md:w-1/4 font-bold text-red-500">First Date</div>
+                <div class="md:w-3/4 text-gray-700">Makan tak kenyang sebab asyik tengok muka kau je.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-red-50 py-16 px-6 text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-2xl font-semibold mb-6">Nota Hati</h2>
+            <p class="italic text-gray-700 leading-relaxed">
+                "Dalam banyak-banyak bintang kat langit, kau tetap yang paling terang dalam hidup aku. Semoga hubungan kita kekal sampai syurga. I love you more than words can say!"
+            </p>
+        </div>
+    </section>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function startCelebration() {
+            // Mainkan muzik
+            var audio = document.getElementById("bgMusic");
+            audio.play();
+
+            // Efek Confetti
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            alert("Happy Anniversary! I Love You! ❤️");
+        }
+    </script>
+</body>
+</html>
